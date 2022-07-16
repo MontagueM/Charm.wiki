@@ -1,0 +1,1 @@
+All content and source code under Charm for this project are subject to the terms of the [GPLv3 License](https://opensource.org/licenses/GPL-3.0).
