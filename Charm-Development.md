@@ -64,3 +64,13 @@ There are other types and options available, but they are very rare and generall
 
 ## Key notes for working with the source code
 
+Cloning should be done using the command `git clone https://github.com/MontagueM/Charm.git --recurse-submodules` as it relies on `RevorbStd`, an included submodule.
+
+There are several key classes that are important to use in Charm.
+
+* **PackageHandler**: for accessing tags with caching. Create a `Tag<D2Class_xxxx8080>` from a `TagHash` using `PackageHandler.GetTag<D2Class_xxxx8080>(tagHash)`. Do not use `new Tag<D2Class_xxxx8080>` as this does not cache the tag.
+* **TagHash64Handler**: interface with the packages for caching and accessing 64 bit tag hashes.
+* **InfoConfigHandler**: manages the information about models and maps for importing into third-party programs like UE5.
+* **InvestmentHandler**: caches and handles the investment (API) information within the game.
+
+Charm should be built as a console application x64 as this allows logging of unhandled crash exceptions.
