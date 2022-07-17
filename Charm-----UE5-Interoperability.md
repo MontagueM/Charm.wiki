@@ -10,6 +10,10 @@ You'll need UE5 installed, as well as the `Python Editor Script Plugin`. Once th
 
 If you have any problems, I recommend the [Destiny Model Rips (DMR)](https://discord.gg/RRbYsaC4h6) discord server. If you encounter Charm or Python errors, feel free to begin an Issue while copying the `charm.log` and the Python error encountered.
 
+If you want to only do a specific part of the importing process (like only assign materials and skip assembling and importing the model) you can do so by finding the relevant function in the script and commenting out the parts you don't want to run.
+
+If you want to recompile all the materials and replace the shader code inside each material, uncomment the last line that says `importer.update_material_code()`.
+
 ## Importing other things like entities or individual statics
 
 It works practically the same, I automatically change the .py file to mirror the choices made in Charm. No extra work should be required.
