@@ -10,7 +10,7 @@ You'll need UE5 installed, as well as the `Python Editor Script Plugin`. Once th
 
 If you have any problems, I recommend the [Destiny Model Rips (DMR)](https://discord.gg/RRbYsaC4h6) discord server. If you encounter Charm or Python errors, feel free to begin an Issue while copying the `charm.log` and the Python error encountered.
 
-If you want to only do a specific part of the importing process (like only assign materials and skip assembling and importing the model) you can do so by finding the relevant function in the script and commenting out the parts you don't want to run.
+If you want to only do a specific part of the importing process (like only assign materials and skip assembling and importing the model) you can do so by finding the relevant function in the script and commenting out the parts you don't want to run. A good example of this is only wanting to see the map assembled, but without any materials or shaders (as these take the longest to load).
 
 If you want to recompile all the materials and replace the shader code inside each material, uncomment the last line that says `importer.update_material_code()`.
 
