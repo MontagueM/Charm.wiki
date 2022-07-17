@@ -2,7 +2,7 @@ Charm is a .NET 6.0 Windows WPF project, with a supporting library project named
 
 ### Projects utilised:
 
-* [RevorbStd](https://github.com/overtools/revorbstd) for converting RIFF to WEM audio files.
+* [RevorbStd](https://github.com/xyx0826/revorbstd) for converting RIFF to WEM audio files.
 * [3DMigoto](https://github.com/bo3b/3Dmigoto) for CSO HLSL decompilation.
 * [Serilog](https://github.com/serilog/serilog) for logging.
 * [VersionChecker](https://github.com/hughbe/version-checker) to check for new versions.
@@ -11,6 +11,15 @@ Charm is a .NET 6.0 Windows WPF project, with a supporting library project named
 * [DirectXTexNet](https://github.com/deng0/DirectXTexNet) for processing DDS files, a .NET wrapper of [DirectXTex](https://github.com/microsoft/DirectXTex).
 * [FBXSDK](https://www.autodesk.com/developer-network/platform-technologies/fbx-sdk-2020-2-1) and [SWIG](https://www.swig.org/)##  to obtain C# bindings for the C++ FBX SDK.
 * [librevorb](https://github.com/xyx0826/librevorb) for extra audio processing.
+
+## How to clone and compile
+
+Cloning should be done using the command `git clone https://github.com/MontagueM/Charm.git --recurse-submodules` as it relies on `RevorbStd`, an included submodule.
+
+Once cloned, copy the `librevorb.dll` in `ThirdParty/` into `ThirdParty/revorbstd/`.
+
+Charm should be built as a console application x64 as this allows logging of unhandled crash exceptions.
+
 
 ## How Charm works
 
@@ -64,8 +73,6 @@ There are other types and options available, but they are very rare and generall
 
 ## Key notes for working with the source code
 
-Cloning should be done using the command `git clone https://github.com/MontagueM/Charm.git --recurse-submodules` as it relies on `RevorbStd`, an included submodule.
-
 There are several key classes that are important to use in Charm.
 
 * **PackageHandler**: for accessing tags with caching. Create a `Tag<D2Class_xxxx8080>` from a `TagHash` using `PackageHandler.GetTag<D2Class_xxxx8080>(tagHash)`. Do not use `new Tag<D2Class_xxxx8080>` as this does not cache the tag.
@@ -73,4 +80,3 @@ There are several key classes that are important to use in Charm.
 * **InfoConfigHandler**: manages the information about models and maps for importing into third-party programs like UE5.
 * **InvestmentHandler**: caches and handles the investment (API) information within the game.
 
-Charm should be built as a console application x64 as this allows logging of unhandled crash exceptions.
