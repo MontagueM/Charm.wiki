@@ -16,7 +16,7 @@ Charm is a .NET 6.0 Windows WPF project, with a supporting library project named
 
 Cloning should be done using the command `git clone https://github.com/MontagueM/Charm.git --recurse-submodules` as it relies on `RevorbStd`, an included submodule.
 
-Once cloned, copy the `librevorb.dll` in `ThirdParty/` into `ThirdParty/revorbstd/`.
+If the first compilation generates the error `Could not copy the file "...revorbstd\librevorb.dll" because it was not found.`, try compile again (a quirk of pre-compilation build events when using `xcopy`).
 
 Charm should be built as a console application x64 as this allows logging of unhandled crash exceptions.
 
@@ -63,7 +63,7 @@ Charm uses a custom `struct` parser that reads the custom attributes and the typ
 * To parse a list of resources, use `List<D2Class_xxxx8080>` and use the `DestinyField(FieldType.TablePointer)` custom attribute.
 * To recursively parse a tag, use `Tag<D2Class_xxxx8080>` or a class that inherits from `Tag` with an `override void ParseStructs`.
   * If the hash for the tag is 32 bit, use the `DestinyField(FieldType.TagHash)` custom attribute.
-  * If [64 bit](https://github.com/MontagueM/Charm/wiki/Destiny's-Tiger-Engine), use the `DestinyField(FieldType.TagHash64)` custom attribute.
+  * If [64 bit](), use the `DestinyField(FieldType.TagHash64)` custom attribute.
 * To load a tag but not parse it recursively: set the type as `Tag` with the custom attribute, or set type as `TagHash`, or use the `DestinyField(FieldType.TagHash64, true)]` custom attribute where `true` sets the `disableLoad` flag.
 * To skip a region of the structure (eg if unknowns, empty, or for efficiency) use the 'DestinyOffset(0x??)' custom attribute where `??` is the offset to skip to within the structure.
 * To identify a resource pointer (a relative address that jumps in front of a class hash), set the type as `dynamic?` and use the `[DestinyField(FieldType.ResourcePointer)]` custom attribute.
